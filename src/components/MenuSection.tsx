@@ -1,4 +1,4 @@
-import { Pencil, Phone } from 'lucide-react';
+import { ClipboardList, Pencil, Phone } from 'lucide-react';
 import { BRAND_CONFIG } from '../data/brandConfig';
 import { MENU_CATEGORIES, type MenuItem } from '../data/menuData';
 import { ResilientImage } from './ResilientImage';
@@ -9,6 +9,7 @@ interface MenuSectionProps {
   onSelectCategory: (category: string) => void;
   onOrderDish: (dishName?: string) => void;
   onOpenManager: () => void;
+  onOpenOrders: () => void;
 }
 
 export function MenuSection({
@@ -17,6 +18,7 @@ export function MenuSection({
   onSelectCategory,
   onOrderDish,
   onOpenManager,
+  onOpenOrders,
 }: MenuSectionProps) {
   const filterOptions = ['All Highlights', ...MENU_CATEGORIES];
 
@@ -48,6 +50,14 @@ export function MenuSection({
           </div>
 
           <div className="flex flex-wrap items-center gap-3 shrink-0">
+            <button
+              type="button"
+              onClick={onOpenOrders}
+              className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 whitespace-nowrap rounded-sm border border-[#F7EBDD]/20 px-4 py-2 text-[13px] font-medium text-[#E8D4BC] transition-colors hover:border-[#D7A65B] hover:text-[#D7A65B]"
+            >
+              <ClipboardList className="h-3.5 w-3.5" aria-hidden="true" />
+              Kitchen Orders
+            </button>
             <button
               type="button"
               onClick={onOpenManager}

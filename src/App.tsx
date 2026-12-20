@@ -9,6 +9,7 @@ import { LocationSection } from './components/LocationSection';
 import { MenuManagerDrawer } from './components/MenuManagerDrawer';
 import { MenuSection } from './components/MenuSection';
 import { OrderModal } from './components/OrderModal';
+import { OrdersAdminDrawer } from './components/OrdersAdminDrawer';
 import { ReviewsSection } from './components/ReviewsSection';
 import { SignatureSection } from './components/SignatureSection';
 import {
@@ -40,6 +41,7 @@ export default function App() {
   const [orderOpen, setOrderOpen] = useState(false);
   const [selectedDish, setSelectedDish] = useState<string | null>(null);
   const [managerOpen, setManagerOpen] = useState(false);
+  const [ordersOpen, setOrdersOpen] = useState(false);
 
   // Persist owner menu edits locally
   useEffect(() => {
@@ -134,6 +136,7 @@ export default function App() {
           onSelectCategory={setSelectedCategory}
           onOrderDish={handleOpenOrder}
           onOpenManager={() => setManagerOpen(true)}
+          onOpenOrders={() => setOrdersOpen(true)}
         />
 
         <AboutAndWhySection onOpenOrder={() => handleOpenOrder()} />
@@ -159,6 +162,7 @@ export default function App() {
 
       <OrderModal
         isOpen={orderOpen}
+        menuItems={menuItems}
         selectedDish={selectedDish}
         onClose={() => setOrderOpen(false)}
       />
@@ -169,6 +173,11 @@ export default function App() {
         onClose={() => setManagerOpen(false)}
         onUpdateItems={setMenuItems}
         onResetDefaults={handleResetMenu}
+      />
+
+      <OrdersAdminDrawer
+        isOpen={ordersOpen}
+        onClose={() => setOrdersOpen(false)}
       />
     </div>
   );
