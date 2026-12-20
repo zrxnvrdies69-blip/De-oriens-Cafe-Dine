@@ -1,0 +1,252 @@
+@import "tailwindcss";
+
+@theme {
+  --color-espresso: #241711;
+  --color-chocolate: #35231b;
+  --color-cream: #f7ebdd;
+  --color-beige: #e8d4bc;
+  --color-gold: #d7a65b;
+  --color-terracotta: #b65f43;
+  --color-muted-text: #cbb9a7;
+
+  --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-wordmark: "Baloo 2", "Poppins", sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #241711;
+    color: #f7ebdd;
+    font-family: "Poppins", ui-sans-serif, system-ui, sans-serif;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: #241711;
+    color: #f7ebdd;
+    overflow-x: clip;
+  }
+
+  :focus-visible {
+    outline: 2px solid #d7a65b;
+    outline-offset: 3px;
+  }
+}
+
+.font-editorial {
+  font-family: "Playfair Display", Georgia, serif;
+}
+
+.font-wordmark {
+  font-family: "Baloo 2", "Poppins", sans-serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Hero Slider Panel-Wipe & Motion Curves */
+@keyframes heroWipeFromRight {
+  0% {
+    transform: translate3d(100%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0%, 0, 0);
+  }
+}
+
+@keyframes heroWipeFromLeft {
+  0% {
+    transform: translate3d(-100%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0%, 0, 0);
+  }
+}
+
+@keyframes heroOutLeft {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(-6%, 0, 0);
+    opacity: 0.45;
+  }
+}
+
+@keyframes heroOutRight {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(6%, 0, 0);
+    opacity: 0.45;
+  }
+}
+
+@keyframes heroDishInRight {
+  0% {
+    transform: translate3d(14%, 0, 0) scale(0.95);
+    opacity: 0;
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes heroDishInLeft {
+  0% {
+    transform: translate3d(-14%, 0, 0) scale(0.95);
+    opacity: 0;
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes heroTitleInRight {
+  0% {
+    transform: translate3d(8%, 0, 0);
+    opacity: 0;
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+}
+
+@keyframes heroTitleInLeft {
+  0% {
+    transform: translate3d(-8%, 0, 0);
+    opacity: 0;
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+}
+
+@keyframes heroCopyFadeUp {
+  0% {
+    transform: translate3d(0, 16px, 0);
+    opacity: 0;
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+}
+
+@keyframes garnishFloatA {
+  0%,
+  100% {
+    transform: translate3d(0, 0px, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0) rotate(4deg);
+  }
+}
+
+@keyframes garnishFloatB {
+  0%,
+  100% {
+    transform: translate3d(0, 0px, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, 12px, 0) rotate(-5deg);
+  }
+}
+
+@keyframes progressFill {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.hero-wipe-forward {
+  animation: heroWipeFromRight 950ms cubic-bezier(0.76, 0, 0.24, 1) forwards;
+}
+
+.hero-wipe-backward {
+  animation: heroWipeFromLeft 950ms cubic-bezier(0.76, 0, 0.24, 1) forwards;
+}
+
+.hero-out-forward {
+  animation: heroOutLeft 950ms cubic-bezier(0.76, 0, 0.24, 1) forwards;
+}
+
+.hero-out-backward {
+  animation: heroOutRight 950ms cubic-bezier(0.76, 0, 0.24, 1) forwards;
+}
+
+.hero-dish-forward {
+  animation: heroDishInRight 950ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.hero-dish-backward {
+  animation: heroDishInLeft 950ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.hero-title-forward {
+  animation: heroTitleInRight 950ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.hero-title-backward {
+  animation: heroTitleInLeft 950ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.hero-copy-in {
+  animation: heroCopyFadeUp 700ms 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-garnish-a {
+  animation: garnishFloatA 7s ease-in-out infinite;
+}
+
+.animate-garnish-b {
+  animation: garnishFloatB 8.5s ease-in-out infinite;
+}
+
+.animate-progress-5s {
+  transform-origin: left center;
+  animation: progressFill 5000ms linear forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-wipe-forward,
+  .hero-wipe-backward,
+  .hero-out-forward,
+  .hero-out-backward,
+  .hero-dish-forward,
+  .hero-dish-backward,
+  .hero-title-forward,
+  .hero-title-backward,
+  .hero-copy-in,
+  .animate-garnish-a,
+  .animate-garnish-b,
+  .animate-progress-5s {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
+
+/* Subtle grain texture for editorial depth */
+.editorial-grain {
+  background-image: radial-gradient(rgba(247, 235, 221, 0.04) 1px, transparent 0);
+  background-size: 24px 24px;
+}

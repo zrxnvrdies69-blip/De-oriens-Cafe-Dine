@@ -1,0 +1,6 @@
+{
+  "name": "De'Oriens Cafe & Dine",
+  "description": "Discover De'Oriens Cafe & Dine, now operating as a cloud kitchen inside DE' Indies Downtown, Deoria. Explore signature momos, Chinese favourites, pasta, sandwiches, and refreshing shakes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
