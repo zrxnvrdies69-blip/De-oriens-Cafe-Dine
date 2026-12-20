@@ -6,51 +6,22 @@ import { GallerySection } from './components/GallerySection';
 import { Header } from './components/Header';
 import { HeroSlider } from './components/HeroSlider';
 import { LocationSection } from './components/LocationSection';
-import { MenuManagerDrawer } from './components/MenuManagerDrawer';
 import { MenuSection } from './components/MenuSection';
 import { OrderModal } from './components/OrderModal';
 import { OrdersAdminDrawer } from './components/OrdersAdminDrawer';
 import { ReviewsSection } from './components/ReviewsSection';
 import { SignatureSection } from './components/SignatureSection';
-import {
-  DEFAULT_MENU_ITEMS,
-  MENU_STORAGE_KEY,
-  type MenuItem,
-} from './data/menuData';
-
-function loadInitialMenu(): MenuItem[] {
-  try {
-    const saved = window.localStorage.getItem(MENU_STORAGE_KEY);
-    if (!saved) return DEFAULT_MENU_ITEMS;
-    const parsed = JSON.parse(saved);
-    if (Array.isArray(parsed) && parsed.length > 0) {
-      return parsed;
-    }
-  } catch {
-    // Fallback to defaults if storage is unavailable or invalid
-  }
-  return DEFAULT_MENU_ITEMS;
-}
+import { DEFAULT_MENU_ITEMS } from './data/menuData';
 
 export default function App() {
-  const [menuItems, setMenuItems] = useState<MenuItem[]>(loadInitialMenu);
+  const menuItems = DEFAULT_MENU_ITEMS;
   const [selectedCategory, setSelectedCategory] =
     useState<string>('All Highlights');
   const [activeSection, setActiveSection] = useState<string>('home');
   const [heroTone, setHeroTone] = useState<'light' | 'dark'>('light');
   const [orderOpen, setOrderOpen] = useState(false);
   const [selectedDish, setSelectedDish] = useState<string | null>(null);
-  const [managerOpen, setManagerOpen] = useState(false);
   const [ordersOpen, setOrdersOpen] = useState(false);
-
-  // Persist owner menu edits locally
-  useEffect(() => {
-    try {
-      window.localStorage.setItem(MENU_STORAGE_KEY, JSON.stringify(menuItems));
-    } catch {
-      // Ignore storage quota errors
-    }
-  }, [menuItems]);
 
   // Track active nav section during scroll
   useEffect(() => {
@@ -93,15 +64,6 @@ export default function App() {
     }
   }, []);
 
-  const handleResetMenu = useCallback(() => {
-    setMenuItems(DEFAULT_MENU_ITEMS);
-    try {
-      window.localStorage.removeItem(MENU_STORAGE_KEY);
-    } catch {
-      // Ignore
-    }
-  }, []);
-
   return (
     <div className="min-h-screen bg-[#241711] text-[#F7EBDD]">
       <a
@@ -135,7 +97,6 @@ export default function App() {
           selectedCategory={selectedCategory}
           onSelectCategory={setSelectedCategory}
           onOrderDish={handleOpenOrder}
-          onOpenManager={() => setManagerOpen(true)}
           onOpenOrders={() => setOrdersOpen(true)}
         />
 
@@ -165,14 +126,6 @@ export default function App() {
         menuItems={menuItems}
         selectedDish={selectedDish}
         onClose={() => setOrderOpen(false)}
-      />
-
-      <MenuManagerDrawer
-        isOpen={managerOpen}
-        items={menuItems}
-        onClose={() => setManagerOpen(false)}
-        onUpdateItems={setMenuItems}
-        onResetDefaults={handleResetMenu}
       />
 
       <OrdersAdminDrawer

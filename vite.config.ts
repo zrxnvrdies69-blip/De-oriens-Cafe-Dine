@@ -27,6 +27,32 @@ export default defineConfig(() => {
           }
         },
       },
+      // Rewrites OpenGraph/Twitter image & canonical URLs to absolute HTTPS
+      // URLs automatically on Netlify (URL / DEPLOY_PRIME_URL) and AI Studio (APP_URL).
+      {
+        name: 'absolute-og-urls',
+        transformIndexHtml(html: string): string {
+          const rawSiteUrl =
+            process.env.SITE_URL ||
+            process.env.URL ||
+            process.env.DEPLOY_PRIME_URL ||
+            process.env.APP_URL ||
+            '';
+          const siteUrl = rawSiteUrl.trim().replace(/\/+$/, '');
+          if (!siteUrl || !/^https?:\/\//i.test(siteUrl)) {
+            return html;
+          }
+          return html
+            .replace(
+              '<meta property="og:image" content="/og-preview.jpg" />',
+              `<meta property="og:url" content="${siteUrl}/" />\n    <meta property="og:image" content="${siteUrl}/og-preview.jpg" />\n    <meta property="og:image:secure_url" content="${siteUrl}/og-preview.jpg" />\n    <link rel="canonical" href="${siteUrl}/" />`
+            )
+            .replace(
+              '<meta name="twitter:image" content="/og-preview.jpg" />',
+              `<meta name="twitter:image" content="${siteUrl}/og-preview.jpg" />`
+            );
+        },
+      },
     ],
     // Pre-bundle pre-installed React hook libraries at boot so lazy discovery
     // with HMR disabled cannot split React across mismatched .vite/deps hashes.
